@@ -16,11 +16,14 @@ export function Icon({ name }: { name: keyof typeof iconPaths }) {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">{iconPaths[name]}</svg>;
 }
 
+export function Logo({ className }: { className: string }) {
+  return <img className={className} src="/assets/brand/sea-palace-logo.webp" width={448} height={341} alt="" />;
+}
+
 export function Brand({ href = "#inicio" }: { href?: string }) {
   return (
     <a className="brand inline-flex w-max items-center justify-self-start" href={href} aria-label="Sea Palace">
-      <img className="brand-crest" src="/assets/brand/sea-palace-crest.webp" width={144} height={176} alt="" />
-      <span className="brand-name">Sea Palace</span>
+      <Logo className="brand-logo" />
     </a>
   );
 }

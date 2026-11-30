@@ -5,7 +5,7 @@ import type { RestaurantPolicies } from "../lib/restaurant-policies";
 import { restaurant, type Language, type RestaurantCopy } from "../lib/restaurant";
 import { Carousel } from "./carousel";
 import { MenuPreview } from "./menu-preview";
-import { BookLink, Brand, ExternalLink, Icon, Photo, SectionTitle } from "./site-ui";
+import { BookLink, Brand, ExternalLink, Icon, Logo, Photo, SectionTitle } from "./site-ui";
 
 function StorefrontPicture({ className, alt, isHero = false }: {
   className?: string;
@@ -53,7 +53,7 @@ export function Hero({ copy }: { copy: RestaurantCopy }) {
   return (
     <section className="hero relative isolate grid" id="inicio" aria-labelledby="hero-title">
       <StorefrontPicture className="hero-photo" alt={copy.heroAlt} isHero />
-      <img className="hero-crest" src="/assets/brand/sea-palace-crest.webp" width={144} height={176} alt="" />
+      <Logo className="hero-logo" />
       <div className="hero-content">
         <p className="hero-location eyebrow">{copy.heroLocation}</p>
         <h1 id="hero-title" tabIndex={-1}>

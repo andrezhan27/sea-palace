@@ -131,9 +131,7 @@
   grid-template-columns: 1fr auto 1fr;
   gap: 25px;
 }
-.brand { gap: 11px; }
-.brand-crest { width: auto; height: 44px; flex: none; }
-.brand-name { text-transform: uppercase; white-space: nowrap; font-size: 0.79rem; font-weight: 650; letter-spacing: 0.16em; }
+.brand-logo { width: auto; height: 60px; flex: none; }
 .desktop-nav, .header-actions { display: flex; align-items: center; }
 .desktop-nav { gap: clamp(19px, 2.5vw, 39px); }
 .desktop-nav a {
@@ -231,18 +229,19 @@
     linear-gradient(0deg, rgb(18 13 12 / .36), transparent 28%);
 }
 .hero-content { width: min(100%, 600px); }
-.hero-crest {
+.hero-logo {
   position: absolute;
   inset-inline-end: clamp(14px, 2vw, 36px);
   inset-block-end: clamp(14px, 2vw, 36px);
   box-sizing: content-box;
   width: auto;
   height: clamp(58px, 8svh, 86px);
-  padding: 14px;
-  background: radial-gradient(ellipse, rgb(18 15 12 / .58) 15%, rgb(18 15 12 / .32) 47%, transparent 72%);
+  padding: 8px 10px;
+  border-radius: var(--button-radius);
+  background: var(--paper);
   pointer-events: none;
 }
-@media (min-width: 861px) { .hero-crest { display: none; } }
+@media (min-width: 861px) { .hero-logo { display: none; } }
 .hero h1 {
   font: 400 clamp(4.1rem, 8.3vw, 7.8rem)/.88 var(--serif);
   letter-spacing: -.035em;
@@ -448,8 +447,13 @@
 
 .footer { padding: 61px 0 21px; background: var(--footer); color: var(--light); }
 .footer-grid { grid-template-columns: minmax(0, 1.6fr) .8fr 1fr; gap: 35px; }
-.footer .brand-crest { height: 54px; }
-.footer .brand-name { font-size: .86rem; }
+.footer .brand-logo {
+  box-sizing: content-box;
+  height: 88px;
+  padding: 8px 10px;
+  border-radius: var(--button-radius);
+  background: var(--paper);
+}
 .tagline { margin-top: 13px; font: italic 400 1.65rem/1.15 var(--serif); }
 .footer-grid .eyebrow { color: #efc8bd; margin-bottom: 9px; }
 .footer-grid nav a, .footer-contact > a { display: block; width: fit-content; }
@@ -540,9 +544,7 @@
 @media (max-width: 600px) {
   :root { --gutter: 20px; --section-space: 64px; --photo-radius: 12px; }
   .header-inner { gap: 8px; }
-  .brand { gap: 8px; }
-  .header .brand-crest { height: 38px; }
-  .brand-name { font-size: .72rem; }
+  .header .brand-logo { height: 52px; }
   .hero {
     grid-template-rows: 1fr auto;
     align-content: start;
@@ -564,10 +566,10 @@
       rgb(28 21 18 / .97));
   }
   .hero h1 { font-size: clamp(3.5rem, 12.6vw, 5.25rem); }
-  .hero-crest {
+  .hero-logo {
     inset-inline: max(8px, env(safe-area-inset-left)) auto;
     inset-block: max(8px, env(safe-area-inset-top)) auto;
-    height: 54px;
+    height: 58px;
   }
   .hero-cuisine { margin-top: 12px; font-size: 1.05rem; }
   .hero-location { margin-bottom: 13px; font-size: .69rem; }
