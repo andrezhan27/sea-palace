@@ -237,8 +237,6 @@
   width: auto;
   height: clamp(58px, 8svh, 86px);
   padding: 8px 10px;
-  border-radius: var(--button-radius);
-  background: var(--paper);
   pointer-events: none;
 }
 @media (min-width: 861px) { .hero-logo { display: none; } }
@@ -490,6 +488,10 @@
 
 @media (max-width: 860px) {
   :root { --header-height: 64px; --section-space: 68px; }
+  .hero-logo, .footer .brand-logo {
+    background: transparent;
+    filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 .75px var(--paper));
+  }
   .header-inner { grid-template-columns: 1fr auto; }
   .desktop-nav, .header-book, .header-actions > .language { display: none; }
   .header:not(.is-scrolled, .is-open) { visibility: visible; opacity: 1; pointer-events: none; }
