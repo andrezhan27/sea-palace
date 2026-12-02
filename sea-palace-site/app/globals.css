@@ -323,6 +323,8 @@
   gap: calc(var(--mosaic-gap) * .75) var(--mosaic-gap);
 }
 .space-photo { aspect-ratio: 4 / 3; }
+.space-mosaic-featured, .space-mosaic-extra { display: contents; }
+.space-mosaic-toggle { display: none; }
 @media (min-width: 761px) {
   .space-photo-large { grid-column: span 2; grid-row: span 2; }
 }
@@ -537,7 +539,30 @@
 }
 
 @media (max-width: 760px) {
-  .space-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mosaic-gap); }
+  .space-mosaic { display: block; container-type: inline-size; }
+  .space-mosaic-featured, .space-mosaic-extra[data-expanded="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mosaic-gap);
+  }
+  .space-mosaic-featured {
+    grid-template-areas:
+      "private-room bonsai"
+      "private-room booths"
+      "bar booths"
+      "dining-room booths"
+      "dining-room terrace";
+    grid-template-rows: 29cqw 16cqw 24cqw 7cqw 32cqw;
+  }
+  .space-mosaic-featured .space-photo { aspect-ratio: auto; }
+  .space-mosaic-featured .space-photo:nth-child(1) { grid-area: private-room; }
+  .space-mosaic-featured .space-photo:nth-child(2) { grid-area: bonsai; }
+  .space-mosaic-featured .space-photo:nth-child(3) { grid-area: booths; }
+  .space-mosaic-featured .space-photo:nth-child(4) { grid-area: bar; }
+  .space-mosaic-featured .space-photo:nth-child(5) { grid-area: dining-room; }
+  .space-mosaic-featured .space-photo:nth-child(6) { grid-area: terrace; }
+  .space-mosaic-toggle { display: flex; margin: 16px auto 0; color: var(--accent); }
+  .space-mosaic-extra { display: none; margin-top: 16px; }
   .visit-grid { grid-template-columns: 1fr; gap: 21px; }
   .visit-photo { aspect-ratio: 1.42; }
   .booking-note { display: block; margin: 8px 0 0; }

@@ -56,8 +56,24 @@ export function Hero({ copy }: { copy: RestaurantCopy }) {
 }
 
 const smallSpacePhotos = new Set(["space-2", "space-5", "space-8", "space-10"]);
+const extraSpacePhotos = new Set(["space-5", "space-6", "space-7", "space-8"]);
+const spaceTiles = spacePhotos.map((photo, index) => ({ ...photo, desktopOrder: index }));
+const featuredSpaceTiles = spaceTiles.filter(({ name }) => !extraSpacePhotos.has(name));
+const extraSpaceTiles = spaceTiles.filter(({ name }) => extraSpacePhotos.has(name));
 
 export function SpaceSection({ copy, language }: { copy: RestaurantCopy; language: Language }) {
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
+
+  function renderTile(photo: (typeof spaceTiles)[number]) {
+    const className = smallSpacePhotos.has(photo.name) ? "photo space-photo" : "photo space-photo space-photo-large";
+
+    return (
+      <figure className={className} key={photo.name} style={{ order: photo.desktopOrder }}>
+        <Photo name={`space/${photo.name}`} width={960} height={720} alt={photo[language]} />
+      </figure>
+    );
+  }
+
   return (
     <section className="section" id="espaco" aria-labelledby="space-title">
       <div className="shell section-head grid">
@@ -65,20 +81,19 @@ export function SpaceSection({ copy, language }: { copy: RestaurantCopy; languag
         <p>{copy.spaceCopy}</p>
       </div>
       <div className="shell space-mosaic">
-        {spacePhotos.map((photo) => {
-          const small = smallSpacePhotos.has(photo.name);
-
-          return (
-            <figure className={small ? "photo space-photo" : "photo space-photo space-photo-large"} key={photo.name}>
-              <Photo
-                name={`space/${photo.name}`}
-                width={960}
-                height={720}
-                alt={photo[language]}
-              />
-            </figure>
-          );
-        })}
+        <div className="space-mosaic-featured">{featuredSpaceTiles.map(renderTile)}</div>
+        <button
+          className="button button-outline space-mosaic-toggle"
+          type="button"
+          aria-expanded={showAllPhotos}
+          aria-controls="space-mosaic-extra"
+          onClick={() => setShowAllPhotos(!showAllPhotos)}
+        >
+          {showAllPhotos ? copy.showFewerPhotos : copy.viewAllPhotos}
+        </button>
+        <div className="space-mosaic-extra" id="space-mosaic-extra" data-expanded={showAllPhotos}>
+          {extraSpaceTiles.map(renderTile)}
+        </div>
       </div>
     </section>
   );
