@@ -159,7 +159,6 @@ export function SiteHeader({
           </button>
         </div>
       </div>
-      <div className="mobile-overlay" aria-hidden="true" onClick={() => close()} />
       <div ref={panel} className="mobile-menu" id="mobile-menu" inert={!menuOpen}>
         <nav aria-label={copy.mainNav}>
           {links.map(({ id, text }) => (

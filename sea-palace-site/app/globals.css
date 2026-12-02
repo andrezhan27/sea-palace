@@ -194,7 +194,7 @@
 .header-book { min-height: 40px; padding: 8px 14px; white-space: nowrap; font-size: 0.78rem; }
 .is-scrolled .header-book { color: var(--accent); }
 .is-scrolled .header-book:hover { --button-fill: var(--accent); color: var(--light); border-color: var(--accent); }
-.hamburger, .mobile-menu, .mobile-overlay, .floating-book { display: none; }
+.hamburger, .mobile-menu, .floating-book { display: none; }
 
 @media (min-width: 861px) {
   .header:not(.is-scrolled) { visibility: visible; opacity: 1; color: var(--light); }
@@ -514,21 +514,24 @@
   .hamburger span { width: 20px; height: 1.5px; background: currentColor; transition: transform 230ms ease; }
   .is-open .hamburger span:first-child { transform: translateY(3.75px) rotate(45deg); }
   .is-open .hamburger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-  .mobile-overlay, .mobile-menu { display: block; position: fixed; top: var(--header-height); visibility: hidden; opacity: 0; }
-  .mobile-overlay { inset-inline: 0; bottom: 0; background: rgb(27 17 17 / .57); transition: opacity 220ms ease, visibility 220ms; }
+  .header.is-open::before { background: var(--paper); }
   .mobile-menu {
-    right: 0;
-    width: min(620px, calc(100% - 15px));
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    inset-inline: 0;
     height: calc(100dvh - var(--header-height));
     padding: clamp(21px, 5svh, 45px) var(--gutter) calc(26px + env(safe-area-inset-bottom));
     background: var(--paper);
     color: var(--ink);
     overflow: auto;
     overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
     transform: translateY(-10px);
     transition: opacity 230ms ease, transform 260ms ease, visibility 260ms;
   }
-  .header.is-open .mobile-overlay, .header.is-open .mobile-menu { visibility: visible; opacity: 1; transform: none; }
+  .header.is-open .mobile-menu { visibility: visible; opacity: 1; transform: none; }
   .mobile-menu nav { border-top: 1px solid var(--rule); }
   .mobile-menu nav a { display: flex; align-items: center; min-height: 48px; padding: clamp(8px, 1.9svh, 15px) 1px; border-bottom: 1px solid var(--rule); font: 400 clamp(2rem, 6vw, 3.25rem)/1 var(--serif); }
   .mobile-menu nav a[aria-current], .mobile-menu nav a:hover { color: var(--accent); }
